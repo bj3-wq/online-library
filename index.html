@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Portal | Online School Library</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for sleek UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="nav-container">
+            <div class="logo"><i class="fa-solid fa-book-open"></i> Academy<span>Library</span></div>
+            <button id="admin-toggle-btn" class="btn btn-secondary"><i class="fa-solid fa-user-gear"></i> Admin View</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- Admin Dashboard Panel (Hidden by default, toggled via JS) -->
+        <section id="admin-panel" class="admin-panel hidden">
+            <div class="panel-header">
+                <h2><i class="fa-solid fa-sliders"></i> Admin Control Center</h2>
+                <p>Upload new entries, modify records, or remove inventory titles.</p>
+            </div>
+            
+            <form id="book-form" class="book-form">
+                <!-- Hidden input to track if we are editing an existing book -->
+                <input type="hidden" id="book-id">
+                
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="book-title">Book Title</label>
+                        <input type="text" id="book-title" placeholder="e.g., Introduction to Algorithms" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-author">Author</label>
+                        <input type="text" id="book-author" placeholder="e.g., Thomas H. Cormen" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-category">Subject / Category</label>
+                        <select id="book-category">
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Literature">Literature</option>
+                            <option value="History">History</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="book-cover">Cover Image URL</label>
+                        <input type="url" id="book-cover" placeholder="https://example.com/cover.jpg (Optional)">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="book-description">Context / Synopsis Summary</label>
+                    <textarea id="book-description" rows="3" placeholder="Provide a brief abstract or summary of the book contents..." required></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Upload Book</button>
+                    <button type="button" id="cancel-btn" class="btn btn-muted hidden">Cancel Edit</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Search and Filter Tools -->
+        <section class="search-filter-section">
+            <div class="search-bar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-input" placeholder="Search catalog by title, author, or keywords...">
+            </div>
+        </section>
+
+        <!-- Library Catalog Display Grid -->
+        <section class="catalog-section">
+            <h3>Available Library Catalog</h3>
+            <div id="library-grid" class="library-grid">
+                <!-- Books will be dynamically injected here via JavaScript -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <i class="fa-solid fa-box-open"></i>
+                <p>No books found matching your criteria.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Academy Library System. Educational Admin Dashboard.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
